@@ -14,7 +14,7 @@ const Main = () => {
             widely used by stock analysts to inform trading and investment
             decisions.
           </p>
-          <a className="btn btn-outline-warning" href="">
+          <a className="btn btn-outline-info" href="">
             Login
           </a>
         </div>
