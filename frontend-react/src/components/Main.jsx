@@ -1,4 +1,5 @@
 import React from "react";
+import Button from "./Button";
 
 const Main = () => {
   return (
@@ -14,9 +15,7 @@ const Main = () => {
             widely used by stock analysts to inform trading and investment
             decisions.
           </p>
-          <a className="btn btn-outline-info" href="">
-            Login
-          </a>
+          <Button text="Login" class="btn-outline-info" />
         </div>
       </div>
     </>
