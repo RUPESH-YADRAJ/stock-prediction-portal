@@ -1,18 +1,27 @@
 import React, { useState } from "react";
+import axios from "axios";
 
 const Register = () => {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleRegistration = (e) => {
+  const handleRegistration = async (e) => {
     e.preventDefault();
     const userData = {
       username,
       email,
       password,
     };
-    console.log("UserData==>", userData);
+    try {
+      const response = await axios.post(
+        "http://127.0.0.1:8000/api/v1/register/",
+        userData,
+      );
+      console.log("response.data==>", response);
+    } catch (error) {
+      console.error("Registration Error: ", error.response.data);
+    }
   };
   return (
     <>
