@@ -10,6 +10,7 @@ const Login = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const userData = { username, password };
     console.log("data", userData);
     try {
@@ -17,9 +18,13 @@ const Login = () => {
         "http://127.0.0.1:8000/api/v1/token/",
         userData,
       );
-      console.log(response.data);
+      localStorage.setItem("accessToken", response.data.access);
+      localStorege.setItem("refreshToken", response.data.refresh);
+      console.log("login successful");
     } catch (error) {
       console.error("Invalid cerendentials");
+    } finally {
+      setLoading(false);
     }
   };
   return (
