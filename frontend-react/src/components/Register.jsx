@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 
 const Register = () => {
   const [username, setUsername] = useState("");
@@ -7,9 +9,11 @@ const Register = () => {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleRegistration = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const userData = {
       username,
       email,
@@ -27,6 +31,8 @@ const Register = () => {
     } catch (error) {
       setErrors(error.response.data);
       console.error("Registration Error: ", error.response.data);
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -79,10 +85,20 @@ const Register = () => {
                   Registratin successful
                 </div>
               )}
-
-              <button type="submit" className="btn btn-info d-block mx-auto">
-                Register
-              </button>
+              {loading ? (
+                <button
+                  type="submit"
+                  className="btn btn-info d-block mx-auto"
+                  disabled
+                >
+                  <FontAwesomeIcon icon={faSpinner} spin />
+                  Please wait....
+                </button>
+              ) : (
+                <button type="submit" className="btn btn-info d-block mx-auto">
+                  Register
+                </button>
+              )}
             </form>
           </div>
         </div>
