@@ -2,11 +2,14 @@ import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -19,10 +22,12 @@ const Login = () => {
         userData,
       );
       localStorage.setItem("accessToken", response.data.access);
-      localStorege.setItem("refreshToken", response.data.refresh);
+      localStorage.setItem("refreshToken", response.data.refresh);
       console.log("login successful");
+      navigate("/");
     } catch (error) {
       console.error("Invalid cerendentials");
+      setError("Invalid credentials");
     } finally {
       setLoading(false);
     }
@@ -52,6 +57,7 @@ const Login = () => {
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
+              {error && <div className="text-danger">{error}</div>}
 
               {loading ? (
                 <button
