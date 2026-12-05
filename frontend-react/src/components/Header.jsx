@@ -2,6 +2,7 @@ import { useContext } from "react";
 import Button from "./Button";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../AuthProvider";
+import Dashboard from "./dashboard/Dashboard";
 
 const Header = () => {
   const { isLoggedIn, setIsLoggedIn } = useContext(AuthContext);
@@ -22,9 +23,13 @@ const Header = () => {
         </Link>
         <div>
           {isLoggedIn ? (
-            <button className="btn btn-danger" onClick={handleLogout}>
-              Logout
-            </button>
+            <>
+              <Button text="Dashboard" class="btn-info" url="/dashboard/" />
+              &nbsp;
+              <button className="btn btn-danger" onClick={handleLogout}>
+                Logout
+              </button>
+            </>
           ) : (
             <>
               <Button text="Login" class="btn-outline-info" url="/login" />
