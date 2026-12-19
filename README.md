@@ -20,27 +20,27 @@ Apart from security, maintaining a clean and user-friendly UI/UX is equally impo
 
 # Technologies and Libraries Used
 
-React.js (for frontend development)
-Bootstrap (for ready-made styling components)
-Django REST Framework (for backend development and API endpoints)
-Axios (for communication between React and Django)
-SimpleJWT (for access and refresh token management)
-Axios Interceptors (for modifying HTTP requests and responses)
-Python Decouple (for managing environment variables and application secrets)
+- React.js (for frontend development)
+- Bootstrap (for ready-made styling components)
+- Django REST Framework (for backend development and API endpoints)
+- Axios (for communication between React and Django)
+- SimpleJWT (for access and refresh token management)
+- Axios Interceptors (for modifying HTTP requests and responses)
+- Python Decouple (for managing environment variables and application secrets)
 
 # Getting Started
 
 ## Prerequisites
 
 1. Create and Activate a Virtual Environment
-   -For macOS
+   - For macOS
 
 ```bash
 python -m venv env_file_name
 source env_file_name/bin/activate
 ```
 
--For Windows
+- For Windows
 
 ```bash
 python -m venv env_file_name
@@ -49,11 +49,11 @@ env_file_name\Scripts\activate
 
 2. Install Dependencies
 
-#### Backend
+- Backend
 
 Install the backend dependencies using the requirements.txt file inside the backend-drf directory.
 
-#### Frontend
+- Frontend
 
 Install the frontend dependencies using the frontend-requirements.txt file inside the frontend-react directory.
 
