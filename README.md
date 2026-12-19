@@ -1,21 +1,72 @@
 # Stock Prediction Portal
 
-A portal created with React, JS & Django for prediction of stock. It's only a portal or we can say it's a dahboard where we can integrate our ML or AI related code for prediciton portal.
+A web portal built with React.js and Vite, and Django for stock prediction. It serves as a dashboard where we can integrate our Machine Learning (ML) or Artificial Intelligence (AI)-based models for stock prediction.
 
 # Project Overview
 
-Stock Prediction portal is a security sensitive applications. So, it must be secured with high security features. In this project, for security purpose, SimpleJWT has been used. Additionally, Interceptors has been implemented for modifying the request and response for the refresh token.
+The Stock Prediction Portal is a security-sensitive web application. Therefore, it is essential to implement robust security features to protect the application and its users.
 
-The project is all about portal inside which we can integrate Stock Prediction model. Moreover, it provides clean and simple interface of homepage, loginpage, and register page.
+In this project, SimpleJWT has been used for authentication and authorization. Additionally, Axios interceptors have been implemented to modify HTTP requests and responses, particularly to handle refresh tokens.
 
-By this project, it has been intended for learning and experimentation.
+The primary goal of this project is to provide a portal where stock prediction models can be integrated. Moreover, it offers a clean and simple user interface with essential pages, including a homepage, login page, and registration page.
+
+This project is intended for learning, experimentation, and further development.
 
 # Problem Statement
 
-Security flaws has been seen in many web application or portal and has impacted a lot. Not merely about security flaws, it's necessary to have simple and clean UI/UX rather than embedding or setting more features on UI/UX.
+Security vulnerabilities are common in many web applications and portals, potentially leading to significant security risks. Therefore, implementing appropriate security measures is essential.
 
-# Tech Used
+Apart from security, maintaining a clean and user-friendly UI/UX is equally important. Adding too many unnecessary features can make an interface complicated and difficult to navigate. Thus, this project focuses on providing a simple, clean, and user-friendly interface while maintaining essential security features.
 
-- React.js(for frontend)
-- BootStrap(for readymade styling)
-- Django-DRF(for backend and endpoints)
+# Technologies and Libraries Used
+
+React.js (for frontend development)
+Bootstrap (for ready-made styling components)
+Django REST Framework (for backend development and API endpoints)
+Axios (for communication between React and Django)
+SimpleJWT (for access and refresh token management)
+Axios Interceptors (for modifying HTTP requests and responses)
+Python Decouple (for managing environment variables and application secrets)
+
+# Getting Started
+
+## Prerequisites
+
+1. Create and Activate a Virtual Environment
+   -For macOS
+
+```bash
+python -m venv env_file_name
+source env_file_name/bin/activate
+```
+
+-For Windows
+
+```bash
+python -m venv env_file_name
+env_file_name\Scripts\activate
+```
+
+2. Install Dependencies
+
+#### Backend
+
+Install the backend dependencies using the requirements.txt file inside the backend-drf directory.
+
+#### Frontend
+
+Install the frontend dependencies using the frontend-requirements.txt file inside the frontend-react directory.
+
+3. Run the Development Servers
+
+- Frontend
+
+```bash
+npm run server
+```
+
+- Backend
+
+```bash
+python manage.py runserver
+```
